@@ -17,3 +17,5 @@ This ensures that we have the indices only where both stations are taking data a
 
 
 ## n stations
+
+Blue treats overlapping regions as separate events and does not treat the discontinuity introduced!
