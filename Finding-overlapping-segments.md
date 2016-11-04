@@ -21,7 +21,14 @@ for k, g in groupby(enumerature(overlap), lambda (i,y): i-y):
     x = map(itemgetter(1), g)
 ```
 
-The small chunk of code above does all of the heavy lifting in terms of taking in the overlapping indices and looping over each contiguous set of overlaps. As a result we end up with the variable ``` x ``` which contains the indices of a contiguous chunk of data in an overlapping region.
+The small chunk of code above does all of the heavy lifting in terms of taking in the overlapping indices and looping over each contiguous set of overlaps. As a result we end up with the variable ``` x ``` which contains the indices of a contiguous chunk of data in an overlapping region, from which we can then go on to calculate the noise properties of and combine.
+
+When calculating the noise properties we want to minimise the low frequency noise and so if the length of the overlapping segment is greater than or equal to 125 the FFT of that section is taken and the figure of merit is calculated as one over the total power contained in the region between two chosen frequencies. If the segment is shorter than required the variance of the data is taken as the figure of merit instead. Since both of these values approximate the variance in the overlapping region we can combine the data in the following way, given two stations ``` a```` and ```b``` for which the indices of the first overlapping region are given by ``` x```
+
+``` python
+total_var = var_a + var_b # total variance
+combination = var_a / total_var * a[x] + var_b / total_var * b[x]
+```
 
 
 ## n stations
