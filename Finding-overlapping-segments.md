@@ -32,6 +32,10 @@ combination = var_a / total_var * a[x] + var_b / total_var * b[x]
 
 The variances for each station ```var_a``` and ```var_b``` would be calculated as given above and for each station the variance is normalised by the sum of the variances for the stations being combined such that the amount of each station being used in the combination is in the range 0 to 1.
 
+Once the overlapping regions have been combined the addition of the non-overlapping regions is trivial. This simply involves including the data from each station which is not not overlapping and not equal to zero (i.e. is taking data).
+
+But we cannot just leave the data in this state if we want to make all of the improvements we can and so the final step is to stitch the data. But this will be discussed in the next page of this wiki.
+
 ## n stations
 
 Blue treats overlapping regions as separate events and does not treat the discontinuity introduced!
