@@ -14,6 +14,12 @@ idx = np.where((a != 0) & (b != 0))
 ```
 From this we can also get the indices where there is no overlap between the stations by taking the indices not in ``` idx ``` which is done using the ``` numpy ``` function ``` np.setxor1d ```. Having both sets of indices substantially simplifies the procedure and means we do not have to deal with station timings or calculating sunrise and sunset times as in previous versions of Blue.
 
+Simply having the indices of overlapping regions is not enough as we do not know the duration of these regions or where they start and finish, so for the purposes of stitching the data this is not acceptable. Therefore we use the ``` groupby ``` function to solve this problem
+
+``` python
+for k, g in groupie(enumerature(overlap), lambda (i,y): i-y):
+    x = map(itemgetter(1), g)
+```
 
 
 
