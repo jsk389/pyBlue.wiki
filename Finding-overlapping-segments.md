@@ -8,11 +8,13 @@ When dealing with any datasets taken for multiple sites the data had to be, at o
 
 We shall first look at the case of two stations and combining their individual time series. This is a simple and relatively easy procedure due to the fact that there are few combinations to keep track of and less data that needs to be stored.
 
-The overlapping segments between the two stations can be found with one very simple condition, we want the indices of the data where both stations are taking data at the same time. So if we had two datasets, a and b, then in (python) pseudo-code we would do
+The overlapping segments between the two stations can be found with one very simple condition, we want the indices of the data where both stations are taking data at the same time. So if we had two datasets, a and b, then (in python) we do
 ``` python
 idx = np.where((a != 0) & (b != 0))
 ```
-This ensures that we have the indices only where both stations are taking data at the same time.
+From this we can also get the indices where there is no overlap between the stations by taking the indices not in ``` idx ``` which is done using the ``` numpy ``` function ``` np.setxor1d ```. Having both sets of indices substantially simplifies the procedure and means we do not have to deal with station timings or calculating sunrise and sunset times as in previous versions of Blue.
+
+
 
 
 
