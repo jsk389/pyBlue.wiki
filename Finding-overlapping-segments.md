@@ -30,6 +30,7 @@ total_var = var_a + var_b # total variance
 combination = var_a / total_var * a[x] + var_b / total_var * b[x]
 ```
 
+The variances for each station ```var_a``` and ```var_b``` would be calculated as given above and for each station the variance is normalised by the sum of the variances for the stations being combined such that the amount of each station being used in the combination is in the range 0 to 1.
 
 ## n stations
 
